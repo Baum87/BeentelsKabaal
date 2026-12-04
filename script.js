@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const huidigJaar = new Date().getFullYear();
   const jaarEl = document.getElementById('jaarActief');
   if (jaarEl) jaarEl.textContent = huidigJaar - 1998;
-  const agendaJaarEl = document.getElementById('agendaJaar');
-  if (agendaJaarEl) agendaJaarEl.textContent = huidigJaar;
   const footerJaarEl = document.getElementById('footerJaar');
   if (footerJaarEl) footerJaarEl.textContent = huidigJaar;
 
@@ -140,13 +138,50 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/content/agenda.json');
       const data = await res.json();
-      const items = (data.items || []).sort((a, b) => a.datum.localeCompare(b.datum));
+      // Nieuw → oud (verste datum bovenaan). Voor oud → nieuw: wissel a en b om.
+      // Items zonder (geldige) datum worden overgeslagen, zodat één verkeerd item de agenda niet breekt
+      const items = (data.items || [])
+        .filter(i => i && i.datum && !isNaN(new Date(i.datum)))
+        .sort((a, b) => b.datum.localeCompare(a.datum));
       if (items.length === 0) {
         container.innerHTML = '<p class="loading-tekst">Geen aankomende evenementen.</p>';
         return;
       }
-      container.innerHTML = items.map(renderAgendaItem).join('');
-      applyFadeIn(container.querySelectorAll('.agenda-item'));
+      const jaarKnoppen = document.getElementById('agendaJaren');
+      const jaarVan = item => new Date(item.datum).getFullYear();
+      const jaren = [...new Set(items.map(jaarVan).filter(j => !isNaN(j)))].sort((a, b) => a - b);
+
+      function toonJaar(jaar) {
+        const gefilterd = items.filter(i => jaarVan(i) === jaar);
+        container.innerHTML = gefilterd.map(renderAgendaItem).join('');
+        applyFadeIn(container.querySelectorAll('.agenda-item'));
+        if (jaarKnoppen) {
+          jaarKnoppen.querySelectorAll('button').forEach(b => {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.jaar) === jaar));
+          });
+        }
+      }
+
+      // Standaard: huidig jaar, anders het meest recente jaar met items
+      const startJaar = jaren.includes(huidigJaar) ? huidigJaar : jaren[jaren.length - 1];
+
+      // Jaarknoppen alleen tonen bij 2 of meer jaren
+      if (jaarKnoppen && jaren.length > 1) {
+        jaarKnoppen.innerHTML = jaren.map(j =>
+          `<button type="button" class="jaar-knop" data-jaar="${j}" aria-pressed="false">${j}</button>`
+        ).join('');
+        jaarKnoppen.hidden = false;
+        jaarKnoppen.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => toonJaar(Number(b.dataset.jaar)));
+        });
+      }
+
+      if (jaren.length === 0) {
+        container.innerHTML = items.map(renderAgendaItem).join('');
+        applyFadeIn(container.querySelectorAll('.agenda-item'));
+      } else {
+        toonJaar(startJaar);
+      }
     } catch (e) {
       container.innerHTML = '<p class="loading-tekst">Agenda kon niet worden geladen.</p>';
     }
@@ -186,7 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/content/evenementen.json');
       const data = await res.json();
-      const items = (data.items || []).sort((a, b) => b.datum.localeCompare(a.datum));
+      // Datum is optioneel: items zonder datum komen onderaan
+      const items = (data.items || []).sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
       if (items.length === 0) {
         container.innerHTML = '<p class="loading-tekst">Nog geen evenementen.</p>';
         return;
@@ -200,7 +236,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderEvenementCard(item) {
     const d = new Date(item.datum);
-    const dagNaam = d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dagNaam = item.datum && !isNaN(d)
+      ? d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '';
     const aantalFotos = item.fotos ? item.fotos.length : 0;
     const fotoTekst = aantalFotos > 0
       ? `<span class="optreden-count">${aantalFotos} foto's →</span>`
@@ -209,14 +247,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
     <a href="optredens/evenement.html?id=${item.id}" class="optreden-card">
       <div class="optreden-img-wrap">
-        <img src="${img}" alt="${item.titel}" />
+        <img src="${cld(img, 800)}" srcset="${cldSrcset(img, [480, 800, 1200])}" sizes="(max-width: 700px) 100vw, 400px" alt="${item.titel}" loading="lazy" />
         <div class="optreden-overlay">
           <span class="overlay-icon">🖼</span>
           <span class="overlay-text">Bekijk foto's</span>
         </div>
       </div>
       <div class="optreden-info">
-        <span class="optreden-date">${dagNaam}</span>
+        ${dagNaam ? `<span class="optreden-date">${dagNaam}</span>` : ''}
         <h3>${item.titel}</h3>
         ${item.locatie ? `<p>${item.locatie}</p>` : ''}
         ${fotoTekst}
@@ -241,7 +279,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Afbeeldingen injecteren
       fotos.forEach((f, i) => {
         const img = document.createElement('img');
-        img.src = f.afbeelding;
+        img.src = cld(f.afbeelding, 1000);
+        img.srcset = cldSrcset(f.afbeelding, [600, 1000, 1400]);
+        img.sizes = '(max-width: 900px) 100vw, 600px';
         img.alt = f.alt || 'Bêentels Kabaal';
         if (i === 0) img.classList.add('active');
         wrap.insertBefore(img, wrap.querySelector('.oos-prev'));

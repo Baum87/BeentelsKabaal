@@ -146,10 +146,12 @@
   <section class="section section-alt" id="agenda">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow eyebrow-dark">Aankomende optredens</span>
-        <h2 class="dark">Agenda <span class="gold-text" id="agendaJaar"></span></h2>
-        <p class="section-sub dark-text">Wees erbij. Het is de moeite waard.</p>
+        <span class="eyebrow eyebrow-dark">Wat komt en wat was</span>
+        <h2 class="dark">Agenda</h2>
+        <p class="section-sub dark-text">Muziek, gezelligheid en een feestje: wees erbij als Bêentels Kabaal losgaat!</p>
       </div>
+
+      <div class="agenda-jaren" id="agendaJaren" role="group" aria-label="Kies een jaar" hidden></div>
 
       <div class="agenda-list" id="agendaList">
         <p class="loading-tekst">Agenda wordt geladen…</p>
@@ -307,6 +309,8 @@
       });
     }
   </script>
+  <script src="cloudinary.js"></script>
   <script src="script.js"></script>
+  <script src="snow.js" defer></script>
 </body>
 </html>
