@@ -2,7 +2,6 @@
   "items": [
     {
       "hoofd": false,
-      "id": "Muziek Evenement Mixx",
       "titel": "Muziek Evenement Mixx",
       "datum": "2027-05-15",
       "tijdstip": "nnb",
@@ -10,7 +9,6 @@
     },
     {
       "hoofd": false,
-      "id": "Muziek Evenement Mixx",
       "titel": "Muziek Evenement Mixx",
       "datum": "2027-05-14",
       "tijdstip": "nnb",
@@ -18,7 +16,6 @@
     },
     {
       "hoofd": false,
-      "id": "Prive feest HS",
       "titel": "Verrassings optreden",
       "datum": "2026-11-27",
       "tijdstip": "22.00 uur",
@@ -27,7 +24,6 @@
     },
     {
       "hoofd": false,
-      "id": "Intocht St. Nicolaas",
       "titel": "Intocht St. Nicolaas",
       "datum": "2026-11-22",
       "tijdstip": "13.30 - 16.00 uur",
@@ -35,7 +31,6 @@
     },
     {
       "hoofd": false,
-      "id": "St Nicolaas intocht Enschede",
       "titel": "Intocht St Nicolaas ",
       "datum": "2026-11-15",
       "tijdstip": "14.00 tot 16.00 uur",
@@ -44,7 +39,6 @@
     },
     {
       "hoofd": false,
-      "id": "Hollandmarkt",
       "titel": "Hollandmarkt (DE) Hamm",
       "datum": "2026-10-25",
       "tijdstip": "11.00 tot 17.00 uur",
@@ -52,14 +46,12 @@
     },
     {
       "hoofd": false,
-      "id": "Verassings optreden",
       "titel": "Prive Feest R & E",
       "datum": "2026-10-09",
       "tijdstip": "21.30 uur",
       "locatie": "Bentelo"
     },
     {
-      "id": "Dweildag",
       "titel": "De Bos Dweildag (geen doorgang)",
       "datum": "2026-09-12",
       "tijdstip": "Vanaf 10:00 uur",
@@ -70,7 +62,6 @@
     },
     {
       "hoofd": false,
-      "id": "Intocht wandel4daags",
       "titel": "Intocht wandel4daagse Zutphen (optie)",
       "datum": "2026-09-11",
       "tijdstip": "18.00 tot 20.00 uur",
@@ -78,7 +69,6 @@
     },
     {
       "hoofd": false,
-      "id": "Verrassings optreden Else",
       "titel": "Laatste werkdag Else",
       "datum": "2026-07-01",
       "tijdstip": "8.15 - 9.00 uur",
@@ -86,7 +76,6 @@
     },
     {
       "hoofd": false,
-      "id": "Zomerfair Hendrikahoeve",
       "titel": "Zomerfair Hendrikahoeve",
       "datum": "2026-06-19",
       "tijdstip": "18.00 tot 19.00 uur",
@@ -94,14 +83,12 @@
     },
     {
       "hoofd": false,
-      "id": "Hollandmarkt (DE)",
       "titel": "Hollandmarkt (DE) optie",
       "datum": "2026-06-14",
       "tijdstip": "10.00 tot 17.00 uur",
       "locatie": "Bosel Duitsland"
     },
     {
-      "id": "Wandelvierdaagse",
       "titel": "Wandelvierdaagse Delden",
       "datum": "2026-06-12",
       "tijdstip": "19:00 – 21:00 uur",
@@ -112,7 +99,6 @@
     },
     {
       "hoofd": false,
-      "id": "Opendag  Zorgboederij ",
       "titel": "Opendag  Erve Knippert",
       "datum": "2026-06-06",
       "tijdstip": "10.30 tot 15.00 uur",
@@ -121,7 +107,6 @@
     },
     {
       "hoofd": false,
-      "id": "Intocht wandel4daagse",
       "titel": "Intocht wandel4daagse (geen doorgang)",
       "datum": "2026-06-05",
       "tijdstip": "18.45 tot 20.30 uur",
@@ -129,7 +114,6 @@
       "beschrijving": "Spelen tijdens de intocht wandel4daagse Aadorp"
     },
     {
-      "id": "Hollandmarkt (DE)",
       "titel": "Hollandmarkt (DE) (gecanceld)",
       "datum": "2026-05-10",
       "tijdstip": "Hele dag. ",
@@ -140,14 +124,12 @@
     },
     {
       "hoofd": false,
-      "id": "Verrassings optreden Annie",
       "titel": "Verrassingsoptreden Lintje Annie",
       "datum": "2026-04-24",
       "tijdstip": "21.00 tot 22.00 uur",
       "locatie": "Bentelo"
     },
     {
-      "id": "Tuigpaarden show De Hoffmeier",
       "titel": "Manege De Hoffmeier",
       "datum": "2026-04-11",
       "tijdstip": "Vanaf 19.00 uur",
@@ -157,7 +139,6 @@
       "hoofd": false
     },
     {
-      "id": "Paasparty",
       "titel": "Paasparty Bentelo",
       "datum": "2026-04-05",
       "tijdstip": "19:00 – 20:00 uur",
