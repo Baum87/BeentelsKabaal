@@ -96,6 +96,10 @@ collections:
           - name: items
             label: Impressie items
             widget: list
+            # Nieuwe items bovenaan en ingeklapt, zodat de lijst kort blijft
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.datum}} · {{fields.titel}}"
             fields:
               - name: id
                 label: ID
@@ -127,6 +131,9 @@ collections:
               - name: fotos
                 label: Foto's
                 widget: list
+                add_to_top: true
+                collapsed: true
+                summary: "{{fields.bijschrift}}"
                 fields:
                   - name: afbeelding
                     label: Afbeelding
