@@ -140,10 +140,17 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/content/agenda.json');
       const data = await res.json();
-      const items = (data.items || []).sort((a, b) => a.datum.localeCompare(b.datum));
+      // Nieuw → oud (verste datum bovenaan). Voor oud → nieuw: wissel a en b om.
+      const items = (data.items || []).sort((a, b) => b.datum.localeCompare(a.datum));
       if (items.length === 0) {
         container.innerHTML = '<p class="loading-tekst">Geen aankomende evenementen.</p>';
         return;
+      }
+      // Jaartitel volgt de agenda-items: "2026" of "2026/2027"
+      const jaren = items.map(i => new Date(i.datum).getFullYear()).filter(j => !isNaN(j));
+      if (jaren.length && agendaJaarEl) {
+        const eerste = Math.min(...jaren), laatste = Math.max(...jaren);
+        agendaJaarEl.textContent = eerste === laatste ? String(eerste) : `${eerste}/${laatste}`;
       }
       container.innerHTML = items.map(renderAgendaItem).join('');
       applyFadeIn(container.querySelectorAll('.agenda-item'));
