@@ -1257,6 +1257,33 @@ h2.dark { color: var(--black); }
   .hero-scroll { bottom: 12px; }
 }
 
+/* Jaarknoppen agenda */
+.agenda-jaren {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 32px;
+}
+.agenda-jaren[hidden] { display: none; }
+.jaar-knop {
+  min-width: 80px;
+  min-height: 44px;
+  padding: 8px 22px;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--bordeaux);
+  background: transparent;
+  border: 1.5px solid var(--bordeaux);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.jaar-knop:hover { background: rgba(139,26,47,0.08); }
+.jaar-knop:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.jaar-knop[aria-pressed="true"] { background: var(--bordeaux); color: var(--white); }
+
 /* Sneeuw-knop (zie snow.js) */
 .sneeuw-knop {
   position: fixed;
