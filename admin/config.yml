@@ -28,9 +28,6 @@ collections:
             collapsed: true
             summary: "{{fields.datum}} · {{fields.titel}}"
             fields:
-              - name: id
-                label: ID
-                widget: string
               - name: titel
                 label: Titel
                 widget: string
