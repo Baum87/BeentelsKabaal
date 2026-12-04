@@ -32,8 +32,12 @@ collections:
                 widget: string
               - name: datum
                 label: Datum
-                widget: string
-                hint: "Formaat: YYYY-MM-DD"
+                widget: datetime
+                date_format: "DD-MM-YYYY"
+                time_format: false
+                format: "YYYY-MM-DD"
+                picker_utc: true
+                hint: "Klik op het veld en kies de datum in de kalender"
               - name: tijdstip
                 label: Tijdstip
                 widget: string
