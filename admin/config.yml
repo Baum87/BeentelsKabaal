@@ -102,9 +102,13 @@ collections:
                 widget: string
               - name: datum
                 label: Datum
-                widget: string
+                widget: datetime
+                date_format: "DD-MM-YYYY"
+                time_format: false
+                format: "YYYY-MM-DD"
+                picker_utc: true
                 required: false
-                hint: "Formaat: YYYY-MM-DD"
+                hint: "Klik op het veld en kies de datum in de kalender (niet verplicht)"
               - name: locatie
                 label: Locatie
                 widget: string

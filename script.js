@@ -221,7 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/content/evenementen.json');
       const data = await res.json();
-      const items = (data.items || []).sort((a, b) => b.datum.localeCompare(a.datum));
+      // Datum is optioneel: items zonder datum komen onderaan
+      const items = (data.items || []).sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
       if (items.length === 0) {
         container.innerHTML = '<p class="loading-tekst">Nog geen evenementen.</p>';
         return;
@@ -235,7 +236,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderEvenementCard(item) {
     const d = new Date(item.datum);
-    const dagNaam = d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dagNaam = item.datum && !isNaN(d)
+      ? d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '';
     const aantalFotos = item.fotos ? item.fotos.length : 0;
     const fotoTekst = aantalFotos > 0
       ? `<span class="optreden-count">${aantalFotos} foto's →</span>`
@@ -251,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
       <div class="optreden-info">
-        <span class="optreden-date">${dagNaam}</span>
+        ${dagNaam ? `<span class="optreden-date">${dagNaam}</span>` : ''}
         <h3>${item.titel}</h3>
         ${item.locatie ? `<p>${item.locatie}</p>` : ''}
         ${fotoTekst}

@@ -178,13 +178,14 @@
       document.title = `${evenement.titel} – Bêentels Kabaal`;
 
       const datum = new Date(evenement.datum);
-      const datumTekst = datum.toLocaleDateString('nl-NL', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
-      // Capitalize eerste letter
-      const datumNetjes = datumTekst.charAt(0).toUpperCase() + datumTekst.slice(1);
-
-      heroEyebrow.textContent = datumNetjes;
+      // Datum is optioneel: zonder (geldige) datum blijft "Evenement" staan
+      if (evenement.datum && !isNaN(datum)) {
+        const datumTekst = datum.toLocaleDateString('nl-NL', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        // Capitalize eerste letter
+        heroEyebrow.textContent = datumTekst.charAt(0).toUpperCase() + datumTekst.slice(1);
+      }
       heroTitel.textContent = evenement.titel;
 
       const metaItems = [];
