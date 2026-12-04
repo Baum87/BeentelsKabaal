@@ -130,6 +130,7 @@
     </div>
   </footer>
 
+  <script src="/cloudinary.js"></script>
   <script>
     (async function () {
       // ─── Haal id uit URL ─────────────────────────────────────────────────
@@ -177,13 +178,14 @@
       document.title = `${evenement.titel} – Bêentels Kabaal`;
 
       const datum = new Date(evenement.datum);
-      const datumTekst = datum.toLocaleDateString('nl-NL', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
-      // Capitalize eerste letter
-      const datumNetjes = datumTekst.charAt(0).toUpperCase() + datumTekst.slice(1);
-
-      heroEyebrow.textContent = datumNetjes;
+      // Datum is optioneel: zonder (geldige) datum blijft "Evenement" staan
+      if (evenement.datum && !isNaN(datum)) {
+        const datumTekst = datum.toLocaleDateString('nl-NL', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        // Capitalize eerste letter
+        heroEyebrow.textContent = datumTekst.charAt(0).toUpperCase() + datumTekst.slice(1);
+      }
       heroTitel.textContent = evenement.titel;
 
       const metaItems = [];
@@ -214,7 +216,7 @@
           : '';
         return `
           <div class="photo-cell" data-index="${index}" role="button" tabindex="0" aria-label="Foto ${index + 1} openen">
-            <img src="${src}" alt="${caption || evenement.titel + ' foto ' + (index + 1)}" loading="lazy" />
+            <img src="${cld(src, 600)}" srcset="${cldSrcset(src, [400, 600, 900])}" sizes="(max-width: 700px) 50vw, 360px" alt="${caption || evenement.titel + ' foto ' + (index + 1)}" loading="lazy" />
             ${captionHtml}
           </div>`;
       }).join('');
@@ -245,7 +247,7 @@
 
       function updateLightbox() {
         const foto = fotos[huidigIndex];
-        lightboxImg.src = foto.afbeelding || '';
+        lightboxImg.src = cld(foto.afbeelding || '', 1800);
         lightboxImg.alt = foto.bijschrift || `${evenement.titel} foto ${huidigIndex + 1}`;
         lightboxCaption.textContent = foto.bijschrift || '';
         lightboxCounter.textContent = `${huidigIndex + 1} / ${fotos.length}`;

@@ -32,8 +32,12 @@ collections:
                 widget: string
               - name: datum
                 label: Datum
-                widget: string
-                hint: "Formaat: YYYY-MM-DD"
+                widget: datetime
+                date_format: "DD-MM-YYYY"
+                time_format: false
+                format: "YYYY-MM-DD"
+                picker_utc: true
+                hint: "Klik op het veld en kies de datum in de kalender"
               - name: tijdstip
                 label: Tijdstip
                 widget: string
@@ -98,9 +102,13 @@ collections:
                 widget: string
               - name: datum
                 label: Datum
-                widget: string
+                widget: datetime
+                date_format: "DD-MM-YYYY"
+                time_format: false
+                format: "YYYY-MM-DD"
+                picker_utc: true
                 required: false
-                hint: "Formaat: YYYY-MM-DD"
+                hint: "Klik op het veld en kies de datum in de kalender (niet verplicht)"
               - name: locatie
                 label: Locatie
                 widget: string
@@ -188,6 +196,24 @@ collections:
                 widget: text
                 hint: "Plak de lijst hier, één nummer per regel"
 
+
+  - name: instellingen
+    label: Instellingen
+    files:
+      - name: instellingen
+        label: Website-instellingen
+        file: content/instellingen.json
+        format: json
+        fields:
+          - name: sneeuw
+            label: Sneeuw op de website
+            widget: select
+            default: auto
+            options:
+              - { label: "Automatisch (alleen 1 december t/m 6 januari)", value: auto }
+              - { label: "Altijd aan", value: aan }
+              - { label: "Uit", value: uit }
+            hint: "Kies 'Automatisch' en je hoeft er niet meer aan te denken."
 
   - name: quotes
     label: Citaten slideshow
