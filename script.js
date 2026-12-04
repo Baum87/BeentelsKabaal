@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
     <a href="optredens/evenement.html?id=${item.id}" class="optreden-card">
       <div class="optreden-img-wrap">
-        <img src="${img}" alt="${item.titel}" />
+        <img src="${cld(img, 800)}" srcset="${cldSrcset(img, [480, 800, 1200])}" sizes="(max-width: 700px) 100vw, 400px" alt="${item.titel}" loading="lazy" />
         <div class="optreden-overlay">
           <span class="overlay-icon">🖼</span>
           <span class="overlay-text">Bekijk foto's</span>
@@ -241,7 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Afbeeldingen injecteren
       fotos.forEach((f, i) => {
         const img = document.createElement('img');
-        img.src = f.afbeelding;
+        img.src = cld(f.afbeelding, 1000);
+        img.srcset = cldSrcset(f.afbeelding, [600, 1000, 1400]);
+        img.sizes = '(max-width: 900px) 100vw, 600px';
         img.alt = f.alt || 'Bêentels Kabaal';
         if (i === 0) img.classList.add('active');
         wrap.insertBefore(img, wrap.querySelector('.oos-prev'));

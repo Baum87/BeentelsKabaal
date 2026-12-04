@@ -189,6 +189,24 @@ collections:
                 hint: "Plak de lijst hier, één nummer per regel"
 
 
+  - name: instellingen
+    label: Instellingen
+    files:
+      - name: instellingen
+        label: Website-instellingen
+        file: content/instellingen.json
+        format: json
+        fields:
+          - name: sneeuw
+            label: Sneeuw op de website
+            widget: select
+            default: auto
+            options:
+              - { label: "Automatisch (alleen 1 december t/m 6 januari)", value: auto }
+              - { label: "Altijd aan", value: aan }
+              - { label: "Uit", value: uit }
+            hint: "Kies 'Automatisch' en je hoeft er niet meer aan te denken."
+
   - name: quotes
     label: Citaten slideshow
     files:
