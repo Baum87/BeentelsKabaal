@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const huidigJaar = new Date().getFullYear();
   const jaarEl = document.getElementById('jaarActief');
   if (jaarEl) jaarEl.textContent = huidigJaar - 1998;
-  const agendaJaarEl = document.getElementById('agendaJaar');
-  if (agendaJaarEl) agendaJaarEl.textContent = huidigJaar;
   const footerJaarEl = document.getElementById('footerJaar');
   if (footerJaarEl) footerJaarEl.textContent = huidigJaar;
 
@@ -146,14 +144,41 @@ document.addEventListener('DOMContentLoaded', () => {
         container.innerHTML = '<p class="loading-tekst">Geen aankomende evenementen.</p>';
         return;
       }
-      // Jaartitel volgt de agenda-items: "2026" of "2026/2027"
-      const jaren = items.map(i => new Date(i.datum).getFullYear()).filter(j => !isNaN(j));
-      if (jaren.length && agendaJaarEl) {
-        const eerste = Math.min(...jaren), laatste = Math.max(...jaren);
-        agendaJaarEl.textContent = eerste === laatste ? String(eerste) : `${eerste}/${laatste}`;
+      const jaarKnoppen = document.getElementById('agendaJaren');
+      const jaarVan = item => new Date(item.datum).getFullYear();
+      const jaren = [...new Set(items.map(jaarVan).filter(j => !isNaN(j)))].sort((a, b) => a - b);
+
+      function toonJaar(jaar) {
+        const gefilterd = items.filter(i => jaarVan(i) === jaar);
+        container.innerHTML = gefilterd.map(renderAgendaItem).join('');
+        applyFadeIn(container.querySelectorAll('.agenda-item'));
+        if (jaarKnoppen) {
+          jaarKnoppen.querySelectorAll('button').forEach(b => {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.jaar) === jaar));
+          });
+        }
       }
-      container.innerHTML = items.map(renderAgendaItem).join('');
-      applyFadeIn(container.querySelectorAll('.agenda-item'));
+
+      // Standaard: huidig jaar, anders het meest recente jaar met items
+      const startJaar = jaren.includes(huidigJaar) ? huidigJaar : jaren[jaren.length - 1];
+
+      // Jaarknoppen alleen tonen bij 2 of meer jaren
+      if (jaarKnoppen && jaren.length > 1) {
+        jaarKnoppen.innerHTML = jaren.map(j =>
+          `<button type="button" class="jaar-knop" data-jaar="${j}" aria-pressed="false">${j}</button>`
+        ).join('');
+        jaarKnoppen.hidden = false;
+        jaarKnoppen.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => toonJaar(Number(b.dataset.jaar)));
+        });
+      }
+
+      if (jaren.length === 0) {
+        container.innerHTML = items.map(renderAgendaItem).join('');
+        applyFadeIn(container.querySelectorAll('.agenda-item'));
+      } else {
+        toonJaar(startJaar);
+      }
     } catch (e) {
       container.innerHTML = '<p class="loading-tekst">Agenda kon niet worden geladen.</p>';
     }
