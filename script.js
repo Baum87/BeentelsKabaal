@@ -139,7 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/content/agenda.json');
       const data = await res.json();
       // Nieuw → oud (verste datum bovenaan). Voor oud → nieuw: wissel a en b om.
-      const items = (data.items || []).sort((a, b) => b.datum.localeCompare(a.datum));
+      // Items zonder (geldige) datum worden overgeslagen, zodat één verkeerd item de agenda niet breekt
+      const items = (data.items || [])
+        .filter(i => i && i.datum && !isNaN(new Date(i.datum)))
+        .sort((a, b) => b.datum.localeCompare(a.datum));
       if (items.length === 0) {
         container.innerHTML = '<p class="loading-tekst">Geen aankomende evenementen.</p>';
         return;
