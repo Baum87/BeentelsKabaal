@@ -133,6 +133,11 @@
   <script src="/cloudinary.js"></script>
   <script>
     (async function () {
+      // Maakt tekst veilig voor HTML (zie script.js)
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+
       // ─── Haal id uit URL ─────────────────────────────────────────────────
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
@@ -170,7 +175,7 @@
       }
 
       if (!evenement) {
-        toonFout(`Geen evenement gevonden met id "<strong>${id}</strong>".`);
+        toonFout(`Geen evenement gevonden met id "<strong>${esc(id)}</strong>".`);
         return;
       }
 
@@ -190,13 +195,13 @@
 
       const metaItems = [];
       if (evenement.locatie) {
-        metaItems.push(`<span>📍 ${evenement.locatie}</span>`);
+        metaItems.push(`<span>📍 ${esc(evenement.locatie)}</span>`);
       }
       if (evenement.tijdstip) {
-        metaItems.push(`<span>🕑 ${evenement.tijdstip}</span>`);
+        metaItems.push(`<span>🕑 ${esc(evenement.tijdstip)}</span>`);
       }
       if (evenement.beschrijving) {
-        metaItems.push(`<span>${evenement.beschrijving}</span>`);
+        metaItems.push(`<span>${esc(evenement.beschrijving)}</span>`);
       }
       pageMeta.innerHTML = metaItems.join('');
 
@@ -212,11 +217,11 @@
         const src = foto.afbeelding || '';
         const caption = foto.bijschrift || '';
         const captionHtml = caption
-          ? `<span class="photo-caption">${caption}</span>`
+          ? `<span class="photo-caption">${esc(caption)}</span>`
           : '';
         return `
           <div class="photo-cell" data-index="${index}" role="button" tabindex="0" aria-label="Foto ${index + 1} openen">
-            <img src="${cld(src, 600)}" srcset="${cldSrcset(src, [400, 600, 900])}" sizes="(max-width: 700px) 50vw, 360px" alt="${caption || evenement.titel + ' foto ' + (index + 1)}" loading="lazy" />
+            <img src="${esc(cld(src, 600))}" srcset="${esc(cldSrcset(src, [400, 600, 900]))}" sizes="(max-width: 700px) 50vw, 360px" alt="${esc(caption || evenement.titel + ' foto ' + (index + 1))}" loading="lazy" />
             ${captionHtml}
           </div>`;
       }).join('');

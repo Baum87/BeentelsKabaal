@@ -1,3 +1,11 @@
+// Maakt tekst veilig om in HTML te zetten: tekens als < > " worden gewone tekens
+// in plaats van code. Zo kan niemand via een CMS-veld of URL script in de pagina stoppen.
+function esc(waarde) {
+  return String(waarde ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ─── Jaar invullen ───────────────────────────────────────────────────────
@@ -53,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       sliderEl.innerHTML = items.map((q, i) => `
         <div class="quote-slide${i === 0 ? ' active' : ''}">
-          <blockquote>"${q.tekst}"</blockquote>
-          ${q.bron ? `<cite>— ${q.bron}</cite>` : ''}
+          <blockquote>"${esc(q.tekst)}"</blockquote>
+          ${q.bron ? `<cite>— ${esc(q.bron)}</cite>` : ''}
         </div>`).join('');
 
       dotsEl.innerHTML = items.map((_, i) => `
@@ -193,9 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const maanden = ['JAN','FEB','MRT','APR','MEI','JUN','JUL','AUG','SEP','OKT','NOV','DEC'];
     const maand = maanden[d.getMonth()];
     const isHoofd = item.hoofd ? 'highlight' : '';
-    const labelHtml = item.label ? `<span class="tag tag-red">${item.label}</span>` : '';
-    const tijdHtml = item.tijdstip ? `<span class="agenda-time">🕑 ${item.tijdstip}</span>` : '';
-    const beschrijvingHtml = item.beschrijving ? `<p>${item.beschrijving}</p>` : '';
+    const labelHtml = item.label ? `<span class="tag tag-red">${esc(item.label)}</span>` : '';
+    const tijdHtml = item.tijdstip ? `<span class="agenda-time">🕑 ${esc(item.tijdstip)}</span>` : '';
+    const beschrijvingHtml = item.beschrijving ? `<p>${esc(item.beschrijving)}</p>` : '';
     return `
     <div class="agenda-item ${isHoofd}">
       <div class="agenda-date-block">
@@ -205,9 +213,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="agenda-body">
         <div class="agenda-meta">
           ${labelHtml}
-          <span class="agenda-location">📍 ${item.locatie}</span>
+          <span class="agenda-location">📍 ${esc(item.locatie)}</span>
         </div>
-        <h3>${item.titel}</h3>
+        <h3>${esc(item.titel)}</h3>
         ${beschrijvingHtml}
         ${tijdHtml}
       </div>
@@ -245,9 +253,9 @@ document.addEventListener('DOMContentLoaded', () => {
       : `<span class="optreden-count muted">Foto's volgen binnenkort</span>`;
     const img = item.omslagfoto || '/images/optreden-placeholder.svg';
     return `
-    <a href="optredens/evenement.html?id=${item.id}" class="optreden-card">
+    <a href="optredens/evenement.html?id=${encodeURIComponent(item.id || '')}" class="optreden-card">
       <div class="optreden-img-wrap">
-        <img src="${cld(img, 800)}" srcset="${cldSrcset(img, [480, 800, 1200])}" sizes="(max-width: 700px) 100vw, 400px" alt="${item.titel}" loading="lazy" />
+        <img src="${esc(cld(img, 800))}" srcset="${esc(cldSrcset(img, [480, 800, 1200]))}" sizes="(max-width: 700px) 100vw, 400px" alt="${esc(item.titel)}" loading="lazy" />
         <div class="optreden-overlay">
           <span class="overlay-icon">🖼</span>
           <span class="overlay-text">Bekijk foto's</span>
@@ -255,8 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="optreden-info">
         ${dagNaam ? `<span class="optreden-date">${dagNaam}</span>` : ''}
-        <h3>${item.titel}</h3>
-        ${item.locatie ? `<p>${item.locatie}</p>` : ''}
+        <h3>${esc(item.titel)}</h3>
+        ${item.locatie ? `<p>${esc(item.locatie)}</p>` : ''}
         ${fotoTekst}
       </div>
     </a>`;
@@ -337,13 +345,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="repertoire-block">
           <h4>Nummers</h4>
           <ol class="repertoire-list">
-            ${sets.map(s => `<li>${s}</li>`).join('')}
+            ${sets.map(s => `<li>${esc(s)}</li>`).join('')}
           </ol>
         </div>
         <div class="repertoire-block">
           <h4>Losse nummers</h4>
           <ul class="repertoire-los">
-            ${los.map(n => `<li>${n}</li>`).join('')}
+            ${los.map(n => `<li>${esc(n)}</li>`).join('')}
           </ul>
         </div>`;
     } catch (e) {

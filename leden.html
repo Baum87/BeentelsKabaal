@@ -398,6 +398,11 @@
       btnUitloggen.classList.add('hidden');
     }
 
+    // Maakt tekst veilig voor HTML (zie script.js)
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
     function formatDatum(datumStr) {
       const datum = new Date(datumStr);
       return datum.toLocaleDateString('nl-NL', {
@@ -442,24 +447,24 @@
               <span class="les-icon">🎵</span>
               <div class="les-info">
                 <span class="les-label">Les</span>
-                <span class="les-tekst">${[item.les_tijd, item.les_groepen].filter(Boolean).join(' — ')}</span>
+                <span class="les-tekst">${esc([item.les_tijd, item.les_groepen].filter(Boolean).join(' — '))}</span>
               </div>
             </div>` : '';
 
           const repetitieStart = item.repetitie_tijd ? `
             <div class="repetitie-start">
-              ♩ ${item.repetitie_tijd} &nbsp;Gezamenlijke repetitie
+              ♩ ${esc(item.repetitie_tijd)} &nbsp;Gezamenlijke repetitie
             </div>` : '';
 
           const regels = (item.nummers || '').split('\n').map(r => r.trim()).filter(Boolean);
           const nummers = regels.map((titel, i) =>
-            `<li><span class="nummer-index">${i + 1}.</span>${titel}</li>`
+            `<li><span class="nummer-index">${i + 1}.</span>${esc(titel)}</li>`
           ).join('');
 
           return `
             <div class="programma-kaart${huidig ? ' huidig' : ''}">
               <div class="programma-header">
-                <span class="programma-datum">${formatDatum(item.datum)}</span>
+                <span class="programma-datum">${esc(formatDatum(item.datum))}</span>
                 ${huidig ? '<span class="badge-huidig">Deze week</span>' : ''}
               </div>
               ${lesBlok}

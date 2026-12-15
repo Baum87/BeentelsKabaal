@@ -30,11 +30,13 @@ Bewaar dit goed. Deel het niet met anderen.
 De onderstaande accounts hoef jij als beheerder **niet** te gebruiken.
 Ze worden alleen door de webmaster gebruikt. Ze staan hier voor de volledigheid.
 
-| Account | Waarvoor | E-mailadres |
-|---|---|---|
-| **Netlify** | Website-hosting en gebruikersbeheer | kabaal@live.nl |
-| **GitHub** | Opslag van de websitecode | kabaal@live.nl |
-| **Cloudinary** | Opslag van foto's | kabaal@live.nl |
+| Account | Waarvoor |
+|---|---|
+| **Netlify** | Website-hosting en gebruikersbeheer |
+| **GitHub** | Opslag van de websitecode |
+| **Cloudinary** | Opslag van foto's |
+
+De inloggegevens van deze accounts staan hier bewust niet in. Vraag ze op bij de webmaster.
 
 ---
 

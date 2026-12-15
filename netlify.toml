@@ -7,6 +7,31 @@
 [context.branch-deploy]
   command = "echo 'skip'"
 
+# Documentatie (handleidingen, README) is alleen voor de repository, niet voor bezoekers
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/HANDLEIDING-BEHEERDER.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/HANDLEIDING-DOMEIN.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/INFRASTRUCTUUR.md"
+  to = "/404"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/leden"
   to = "/leden.html"
